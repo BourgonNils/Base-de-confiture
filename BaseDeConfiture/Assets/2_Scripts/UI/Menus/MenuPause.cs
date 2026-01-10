@@ -1,17 +1,18 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MenuPause : MonoBehaviour
+public class MenuPause : Singleton<MenuPause>
 {
 
-  
+
+    public bool isGamePaused { get; private set; }
 
     [SerializeField]
     private Button reprendreButton;
 
     [SerializeField]
     private Button recommencerButton;
-
 
     [SerializeField]
     private Button mainMenuButton;
@@ -25,18 +26,38 @@ public class MenuPause : MonoBehaviour
             Debug.LogWarning("OULA IL FAUT METTRE LES BOUTONS");
         } 
 
-
-        reprendreButton.onClick.AddListener(OnClickResumeBtn);
+        reprendreButton.onClick.AddListener(onClickResumeBtn);
         recommencerButton.onClick.AddListener(onClickRestartBtn);
         mainMenuButton.onClick.AddListener(onClickMenuBtn);
-
-        GameManager.Instance.SetMenuPause(this.gameObject);
-        this.gameObject.SetActive(false);
+    }
+    public void pauseGame()
+    {
+        if (isGamePaused)
+            return;
+ 
+        isGamePaused = true;
+        Time.timeScale = 0f;
+  
+        this.gameObject.SetActive(true);
+        this.GetComponent<CanvasGroup>().alpha = 1;
     }
 
-     void OnClickResumeBtn()
+    public void resumeGame()
     {
-        GameManager.Instance.ResumeGame();
+        if (!isGamePaused)
+            return;
+
+        isGamePaused = false;
+        Time.timeScale = 1f;
+
+        this.gameObject.SetActive(false);
+        this.GetComponent<CanvasGroup>().alpha = 0;
+    }
+
+
+    void onClickResumeBtn()
+    {
+        resumeGame();
     }
 
      void onClickRestartBtn()
@@ -44,10 +65,10 @@ public class MenuPause : MonoBehaviour
         GameManager.Instance.ReloadGame();
     }
 
- 
-
     public void onClickMenuBtn()
     {
-        SceneManager.Instance.LoadScene(0);
+        SceneManager.Instance.CustomLoadScene(0);
     }
+
+   
 }

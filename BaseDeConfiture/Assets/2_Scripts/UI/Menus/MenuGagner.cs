@@ -26,7 +26,7 @@ public class MenuGagner : MonoBehaviour
 
     private void Suivant()
     {
-        gameManager.NextLevel();
+        SceneManager.Instance.LoadNextScene();
     }
 
     private void Recommencer()

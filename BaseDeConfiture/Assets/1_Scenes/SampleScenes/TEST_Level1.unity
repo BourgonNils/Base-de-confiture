@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -271,7 +270,7 @@ GameObject:
   m_Component:
   - component: {fileID: 877600102}
   m_Layer: 0
-  m_Name: Test
+  m_Name: Sample
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5274,6 +5273,14 @@ PrefabInstance:
     - target: {fileID: 2533808475145563253, guid: 39df03cdb2f14c046add69362374122d, type: 3}
       propertyPath: m_Name
       value: Base_De_Confiote
+      objectReference: {fileID: 0}
+    - target: {fileID: 5035959882389861799, guid: 39df03cdb2f14c046add69362374122d, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6434768943241494838, guid: 39df03cdb2f14c046add69362374122d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

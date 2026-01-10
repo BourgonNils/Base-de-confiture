@@ -11,10 +11,20 @@ public class Bol : MonoBehaviour
         Debug.Log("1");
         if (collision.gameObject.tag == "Carotte")
         {
-            Debug.Log("2");
+            Destroy(collision.gameObject);
 
             feedBackEtoile.Play();
-            GameManager.Instance.WinRoom();
+
+
+
+            //StartCoroutine(Delayer.DelayThenCall(this, 1f, () => { Debug.Log("Ceci s'affiche après 2 secondes !"); }
+            //));
+
+            Delayer.DelayThenCall(this, 2f, () => GameManager.Instance.winLevel());
+            Delayer.DelayThenCall(this, 2f, () => print("test 22"));
+            Delayer.DelayThenCall(this, 1.2f, () => print("test 1.2"));
+
+
         }
         else
         {

@@ -1,28 +1,20 @@
 
+using System.Collections;
+using UnityEditorInternal;
 using UnityEngine;
 
-public class SceneManager : MonoBehaviour
+public class SceneManager : Singleton<SceneManager>
 {
 
-    public static SceneManager Instance { get; private set; }
 
-
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-    }
-
+    [SerializeField] Animator myAnimator;
+    // Dur√©e des animations de transition
+    public float transitionTime = 0.5f;
 
     public void ReloadCurrentScene()
     {
-        string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-        UnityEngine.SceneManagement.SceneManager.LoadScene(currentSceneName);
+        int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        this.CustomLoadScene(currentSceneIndex);
     }
 
 
@@ -32,18 +24,23 @@ public class SceneManager : MonoBehaviour
         int nextSceneIndex = currentSceneIndex + 1;
 
         if (nextSceneIndex < UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings)
-        {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneIndex);
-        }
+            this.CustomLoadScene(nextSceneIndex);
         else
-        {
-            Debug.LogWarning("DerniËre scËne atteinte. Aucune scËne suivante ‡ charger.");
-        }
+            Debug.LogWarning("Derni√®re sc√®ne atteinte");
+
     }
 
-    public void LoadScene(int sceneIndex)
+    public void CustomLoadScene(int sceneIndex)
     {
+        StartCoroutine(CustomLoadCoroutine(sceneIndex));
+    }
+
+    private IEnumerator CustomLoadCoroutine(int sceneIndex)
+    {
+        myAnimator.SetTrigger("levelEnd");
+        yield return new WaitForSeconds(transitionTime);
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneIndex);
+        myAnimator.SetTrigger("newLevelStart");
     }
 
     public void QuitGame()
@@ -53,13 +50,8 @@ public class SceneManager : MonoBehaviour
 
     public bool IsLastScene()
     {
-        // RÈcupËre l'index de la scËne actuelle
         int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
-
-        // RÈcupËre le nombre total de scËnes dans la build
         int totalScenesInBuild = UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings;
-
-        // VÈrifie si l'index de la scËne actuelle est Ègal ‡ l'index de la derniËre scËne
         return currentSceneIndex == totalScenesInBuild - 1;
     }
 

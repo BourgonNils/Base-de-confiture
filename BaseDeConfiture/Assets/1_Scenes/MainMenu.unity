@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -384,6 +383,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Base_De_Confiote
       objectReference: {fileID: 0}
+    - target: {fileID: 5848807916355222010, guid: 39df03cdb2f14c046add69362374122d, type: 3}
+      propertyPath: m_Color.a
+      value: 0.54901963
+      objectReference: {fileID: 0}
+    - target: {fileID: 7169749178321287942, guid: 39df03cdb2f14c046add69362374122d, type: 3}
+      propertyPath: m_Color.a
+      value: 0.4862745
+      objectReference: {fileID: 0}
     - target: {fileID: 8921012437234211365, guid: 39df03cdb2f14c046add69362374122d, type: 3}
       propertyPath: m_Camera
       value: 
@@ -400,7 +407,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 987365940543692534, guid: 39df03cdb2f14c046add69362374122d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1415740131}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1895970276874212022, guid: 39df03cdb2f14c046add69362374122d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1076934769}
   m_SourcePrefab: {fileID: 100100000, guid: 39df03cdb2f14c046add69362374122d, type: 3}
 --- !u!224 &847720975 stripped
 RectTransform:
@@ -412,6 +422,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 987365940543692534, guid: 39df03cdb2f14c046add69362374122d, type: 3}
   m_PrefabInstance: {fileID: 847720973}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1076934767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1895970276874212022, guid: 39df03cdb2f14c046add69362374122d, type: 3}
+  m_PrefabInstance: {fileID: 847720973}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &1076934769
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076934767}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1394168658
 GameObject:
   m_ObjectHideFlags: 0

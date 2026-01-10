@@ -15,9 +15,9 @@ EditorBuildSettings:
     path: Assets/1_Scenes/Level1.unity
     guid: 2166a1a8db080a24c9a47696ecffd158
   - enabled: 1
-    path: Assets/1_Scenes/TestScenes/TEST_Level1.unity
+    path: Assets/1_Scenes/SampleScenes/TEST_Level1.unity
     guid: cedf1b0988cd2a8428cb1b9187c662b8
   - enabled: 1
-    path: Assets/1_Scenes/TestScenes/TEST_Level2.unity
+    path: Assets/1_Scenes/SampleScenes/TEST_Level2.unity
     guid: 196055a0563eb4144a679c65861fba0c
   m_configObjects: {}
