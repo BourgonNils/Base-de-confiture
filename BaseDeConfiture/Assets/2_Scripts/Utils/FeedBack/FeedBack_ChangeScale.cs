@@ -12,47 +12,47 @@ public class FeedBack_ChangeScale : Feedback
     [SerializeField] Transform target_transform;
 
     [Header("Propriétés")]
-    [SerializeField] bool affectX = true;
-    [SerializeField] bool affectY = true;
 
-    [SerializeField] float target_scale = 1.1f;
+
+    [SerializeField] Vector2 target_scale = Vector2.one;
     [SerializeField] bool boomerang =false;
 
-    float _start_scale;
-    
-    public override void pause()
-    {
-        throw new System.NotImplementedException();
-    }
+    Vector2 _start_scale;
+    Coroutine _myCoroutine;
+
 
 
     protected override void play_effect()
     {
-        print("Play effect");
        //On récupère la scale initiale
         //ATTENTION ne fonctionne pas si AffectX et Affect Y sont vrais mais que les scales initiales des deux ne sont pas les mêmes
-        _start_scale = (affectX )?  target_transform.transform.localScale.x : target_transform.transform.localScale.y;
+        _start_scale =   target_transform.transform.localScale;
 
 
 
        if (!boomerang)
         {
-            StartCoroutine(changeScale(_start_scale, target_scale,this.duration));
+            _myCoroutine = StartCoroutine(changeScale(_start_scale, target_scale,this.duration));
         }
         else
         {
             //Aller
-            StartCoroutine (changeScale(_start_scale, target_scale, this.duration/2,
+            _myCoroutine = StartCoroutine(changeScale(_start_scale, target_scale, this.duration/2,
                 //Callback retour
-                () => StartCoroutine(changeScale(target_scale, _start_scale, this.duration / 2))));
+                () => _myCoroutine =  StartCoroutine(changeScale(target_scale, _start_scale, this.duration / 2))));
          
         }
 
     }
 
-    private IEnumerator changeScale(float start_scale, float target_scale, float v_duration, System.Action callback = null)
+    protected override void stop_effect()
     {
-        print("Change scale" + start_scale + " to -> " + target_scale + "\n v_duration : " + v_duration);
+        StopCoroutine(_myCoroutine);
+        target_transform.localScale = _start_scale;
+    }
+
+    private IEnumerator changeScale(Vector2 start_scale, Vector2 target_scale, float v_duration, System.Action callback = null)
+    {
         float time_elapsed = 0;
         float progression = 0;
        
@@ -62,16 +62,10 @@ public class FeedBack_ChangeScale : Feedback
             progression = time_elapsed / v_duration;
             time_elapsed += Time.deltaTime;
 
-            if (affectX)
-                target_transform.localScale = new Vector3(Mathf.Lerp(start_scale, target_scale, progression), target_transform.localScale.y);
-
-
-            if (affectY)
-                target_transform.localScale = new Vector3(target_transform.localScale.x, Mathf.Lerp(start_scale, target_scale, progression));
-
+            target_transform.localScale = Vector2.Lerp(start_scale, target_scale, progression)  ;
+          
             yield return null;
         }
-        print("END change scale " + start_scale + " to -> " + target_scale);
 
         if (callback != null)
             callback?.Invoke();

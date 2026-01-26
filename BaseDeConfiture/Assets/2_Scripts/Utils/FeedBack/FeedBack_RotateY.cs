@@ -14,10 +14,7 @@ public class FeedBack_Rotate2D : FeedBack_DoTween
     [SerializeField] Transform targetTransform;
   
     [SerializeField][Range(0, 360)] int rotationZ = 0;
-    public override void pause()
-    {
-        throw new System.NotImplementedException();
-    }
+
 
     protected override void setTween_Sequence()
     {

@@ -19,7 +19,8 @@ public class FeedBack_PopUpText : Feedback
 
 
     Vector3 position_to_spawn;
-
+    TextMeshPro floatingText;
+    Coroutine _myCoroutine;
 
     private void Awake()
     {
@@ -32,20 +33,13 @@ public class FeedBack_PopUpText : Feedback
 
     }
 
-    public override void pause()
-    {
-        throw new System.NotImplementedException();
-    }
+ 
 
 
     protected override void play_effect()
     {
-
-       
-      
-
-        TextMeshPro floatingText =
-            Instantiate(referenceText, this.transform.position, Quaternion.identity, referenceText.transform.parent);
+        floatingText =
+            Instantiate(referenceText, position_to_spawn, Quaternion.identity, referenceText.transform.parent);
 
         floatingText.gameObject.SetActive(true);
 
@@ -55,16 +49,16 @@ public class FeedBack_PopUpText : Feedback
         else
             print("on utilise le texte du modèle par défaut");
 
-            StartCoroutine(AnimateFloatingText(floatingText));
+        _myCoroutine = StartCoroutine(AnimateFloatingText());
     }
 
-    private IEnumerator AnimateFloatingText(TextMeshPro text)
+    private IEnumerator AnimateFloatingText()
     {
         float elapsed = 0f;
 
-        Vector3 startPos = text.transform.position;
+        Vector3 startPos = floatingText.transform.position;
 
-        Color startColor = text.color;
+        Color startColor = floatingText.color;
 
         while (elapsed < this.duration)
         {
@@ -73,16 +67,23 @@ public class FeedBack_PopUpText : Feedback
             float progression = elapsed / this.duration;
 
             // Flottement
-            text.transform.position += new Vector3(0, moveYspeed) * Time.deltaTime;
+            floatingText.transform.position += new Vector3(0, moveYspeed) * Time.deltaTime;
 
-            
+
             //Disparition
-            text.color = new Color(startColor.r, startColor.g, startColor.b, 1f - progression);
+            floatingText.color = new Color(startColor.r, startColor.g, startColor.b, 1f - progression);
 
             yield return null;
         }
 
-        Destroy(text.gameObject);
+        Destroy(floatingText.gameObject);
+    }
+
+    protected override void stop_effect()
+    {
+
+        StopCoroutine(_myCoroutine);
+        Destroy(floatingText.gameObject);
     }
 
     public void set_text(string new_text)

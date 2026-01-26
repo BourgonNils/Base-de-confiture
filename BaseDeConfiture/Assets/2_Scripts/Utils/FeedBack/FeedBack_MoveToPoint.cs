@@ -12,9 +12,9 @@ public class FeebBack_MoveToPoint : Feedback
     Vector3 _initial_position;
     float _timer;
   
-    public override void pause()
+    protected override void stop_effect()
     {
-        throw new System.NotImplementedException();
+        object_to_move.transform.position = _initial_position;
     }
 
     protected override void play_effect()

@@ -17,9 +17,13 @@ public class FeedBack_Player : Feedback
 
         this.duration =  feedbacks.Sum(static a => a.getDuration());
     }
-    public override void pause()
+    protected override void stop_effect()
     {
-        throw new System.NotImplementedException();
+        foreach (Feedback f in feedbacks)
+        {
+            if(f.getIsPlaying())
+                { f.stop(); }
+        }
     }
 
     protected override void play_effect()

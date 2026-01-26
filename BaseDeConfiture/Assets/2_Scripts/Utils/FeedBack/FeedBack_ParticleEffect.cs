@@ -13,9 +13,9 @@ public class FeedBack_ParticleEffect : Feedback
     {
         this.duration = targetParticleSystem.main.duration;
     }
-    public override void pause()
+    protected override void stop_effect()
     {
-        targetParticleSystem.Pause();
+        targetParticleSystem.Stop();
     }
 
     protected override void play_effect()

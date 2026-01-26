@@ -5,14 +5,14 @@ using UnityEngine;
 public class FeedBack_PlayAnimation : Feedback
 {
 
-    public override void pause()
+    protected override void stop_effect()
     {
         throw new System.NotImplementedException();
     }
 
     protected override void play_effect()
     {
-        
+        throw new System.NotImplementedException();
     }
 
    

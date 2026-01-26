@@ -27,7 +27,8 @@ public class Bol : MonoBehaviour
 
             if (nb_carotte_dedans.Value >= nb_carotte_to_win)
             {
-                Delayer.DelayThenCall(this, 2f, () => GameManager.Instance.winLevel());
+                // On passe au niveau suivant
+                Delayer.DelayThenCall(this, 2f, () => SceneManager.Instance.LoadNextScene());
             }
         }  
     }

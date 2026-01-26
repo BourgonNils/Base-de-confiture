@@ -22,11 +22,6 @@ public class FeedBack_PunchScale : FeedBack_DoTween
         if (targetTransform == null)
             throw new System.ArgumentNullException("il faut mettre un transform");
     }
-    public override void pause()
-    {
-        throw new System.NotImplementedException();
-    }
-
 
     protected override void setTween_Sequence() {
         

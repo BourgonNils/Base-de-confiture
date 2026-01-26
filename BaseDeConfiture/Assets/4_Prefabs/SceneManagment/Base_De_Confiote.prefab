@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3006021737588828459}
   m_Layer: 0
-  m_Name: UNITS
+  m_Name: --UNITS--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133,7 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 987365940543692534}
   m_Layer: 0
-  m_Name: 1--MANAGERS--
+  m_Name: --MANAGERS--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -325,10 +325,10 @@ RectTransform:
   - {fileID: 8184481135729148820}
   m_Father: {fileID: 5563177305471567805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 17, y: 24.353}
-  m_SizeDelta: {x: 100.4304, y: 76.358}
+  m_AnchorMin: {x: 0, y: 0.042000003}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -7.8190002}
+  m_SizeDelta: {x: -503.5696, y: -197.642}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6623908943678989364
 CanvasRenderer:
@@ -446,10 +446,10 @@ RectTransform:
   - {fileID: 2283284059551825558}
   m_Father: {fileID: 5563177305471567805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 116.08, y: 18}
-  m_SizeDelta: {x: 72.6845, y: 47.7359}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 136, y: 0}
+  m_SizeDelta: {x: -531.3155, y: -238.2641}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &828436243682650885
 CanvasRenderer:
@@ -577,7 +577,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3ae41714d933e846b97a55ad4a607a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waitBeforeNextLevel: 1
 --- !u!1 &1895970276874212022
 GameObject:
   m_ObjectHideFlags: 0
@@ -630,7 +629,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 3401847058887081613}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -640,7 +639,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 918316965
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &6762905897619573522
@@ -775,9 +774,9 @@ Transform:
   - {fileID: 2306717851957650345}
   - {fileID: 987365940543692534}
   - {fileID: 7962922803245329834}
-  - {fileID: 5074086264419481926}
   - {fileID: 3006021737588828459}
   - {fileID: 2082590861208633127}
+  - {fileID: 5074086264419481926}
   m_Father: {fileID: 1361074079542658297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3240752354461974096
@@ -843,7 +842,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -1253,7 +1252,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5074086264419481926}
   m_Layer: 0
-  m_Name: 9--DEBUG--
+  m_Name: --DEBUG--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1284,7 +1283,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7962922803245329834}
   m_Layer: 0
-  m_Name: 2--CONTAINERS--
+  m_Name: --CONTAINERS--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1499,7 +1498,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2082590861208633127}
   m_Layer: 0
-  m_Name: MAP
+  m_Name: --MAP--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1613,7 +1612,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 918316965
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &8629450282810299455
@@ -1986,7 +1985,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2306717851957650345}
   m_Layer: 0
-  m_Name: 0--UI--
+  m_Name: --UI--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2224,6 +2223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   myAnimator: {fileID: 1454242378376189908}
   transitionTime: 0.5
+  waitBeforeNextLevel: 0.5
 --- !u!1 &8675741494210528877
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,8 +2261,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 31.732483, y: 98.332}
-  m_SizeDelta: {x: -180.4733, y: -404.2333}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -195.4494, y: -163.5453}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &31475966561228599
 CanvasRenderer:
@@ -2285,7 +2285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2336,10 +2336,10 @@ RectTransform:
   - {fileID: 8188093023224519208}
   m_Father: {fileID: 5563177305471567805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -98, y: 26}
-  m_SizeDelta: {x: 86.7916, y: 79.6527}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -166, y: 0}
+  m_SizeDelta: {x: -517.2084, y: -206.34729}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8026498120025917949
 CanvasRenderer:

@@ -36,7 +36,13 @@ public abstract class FeedBack_DoTween : Feedback
         play_effect();
     }
 
-    //Ne pas redefinir
+    protected override void stop_effect()
+    {
+        sequence_to_play.Rewind();   
+        sequence_to_play.Pause();
+    }
+
+    //Ne pas redefini
     protected override void play_effect()
     {
         print("Play effect FB dotween");

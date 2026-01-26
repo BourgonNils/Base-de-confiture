@@ -9,7 +9,8 @@ public class SceneManager : Singleton<SceneManager>
 
     [SerializeField] Animator myAnimator;
     // Durée des animations de transition
-    public float transitionTime = 0.5f;
+    [SerializeField] float transitionTime = 0.5f;
+    [SerializeField] float waitBeforeNextLevel = 0.5f;
 
     public void ReloadCurrentScene()
     {

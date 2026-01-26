@@ -21,6 +21,9 @@ public abstract class Feedback : MonoBehaviour
     [Range(0, 2)]
     protected float duration= 0.0f;
 
+    [SerializeField]
+    protected bool force_restart = false;
+
     private bool isPlaying;
         
     protected virtual void Start()
@@ -38,9 +41,16 @@ public abstract class Feedback : MonoBehaviour
     public virtual void play(bool ignoreDelay = false)
     {
         if (isPlaying)
-            return;
-
-        if(delay >0)
+        {
+            if (force_restart)
+            {
+                this.stop();
+                this.play(ignoreDelay);
+            }
+            else
+                return;
+        }
+        if (delay > 0)
         {
             playWithDelay(this.delay);
             return;
@@ -50,11 +60,10 @@ public abstract class Feedback : MonoBehaviour
         play_effect();
 
 
-        //A la fin de la durée du feedback, isplaying = false et on loop si besoin
+        //Loop si besoin
         //On rajoute un délai pour eviter les embrouilles (pas très propre)
         Delayer.DelayThenCall(this, duration + 0.001f, () =>
         {
-            print("Is playing false");
             isPlaying = false;
             if (this.loop)
                 this.play();
@@ -67,10 +76,16 @@ public abstract class Feedback : MonoBehaviour
         Delayer.DelayThenCall(this, v_delay, () => play(true));
     }
 
-    
+    public void stop()
+    {
+        if (!isPlaying)
+            return;
+        isPlaying = false;
+        stop_effect();
+    }
     protected abstract void play_effect();
 
-    public abstract void pause();
+    protected abstract void stop_effect();
 
     public virtual void playThenCallBack(System.Action callback)
     {

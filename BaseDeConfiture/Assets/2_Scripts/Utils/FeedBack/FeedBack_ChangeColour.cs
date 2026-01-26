@@ -14,12 +14,6 @@ public class FeedBack_ChangeColour : FeedBack_DoTween
     SpriteRenderer target_sprite;
 
 
-    public override void pause()
-    {
-        throw new System.NotImplementedException();
-    }
-
-
     protected override void setTween_Sequence()
     {
         sequence_to_play.Append( target_sprite.DOColor(_targetColor, this.duration));
