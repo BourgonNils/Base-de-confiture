@@ -13,16 +13,15 @@ En cas de crash à l'ouverture erreur (Erreur :"Resizing lmdb map failed"). Supp
 - [X] Une architecture de projet déjà préparée avec des dossiers
 - [X] Une scène par défaut avec une organisation déjà faite des game object.
 - [X] Un système de feedback simple avec quelques feedbacks déjà implémentés
-- [ ] Des scripts utiles 
-- [ ] Une classe logger et un debugger de collider pour faciliter le debugg 
+- [X] Plusieurs scripts utiles - champ protégé avec un event à chaque modif, possibilité d'appeler les fonctions avec un délai
+- [X] Une classe logger et un debugger de collider pour faciliter le debugg 
+
 ## Guide d'utilisation
 
 Répertoire à cloner puis fork pour démarrer un nouveau projet de jam
 
 Des exemples d'utilisations sont présents dans les scènes samples.
 
-
-## Architecture
 
 ## Scenes
 
@@ -68,7 +67,7 @@ Tous les managers sont des singletons. Tous les singletons héritent de la class
 
 ### Appeler une fonction avec un délai
 
-Pour appeler une fonction après un temps fixe on peut utiliser. 
+Pour appeler une fonction après un temps fixe on peut utiliser la classe statique delayer. 
 
 Delayer.DelayThenCall(this, 2f, () => Debug.Log("Ceci s'affiche après 2 secondes !"));
 
