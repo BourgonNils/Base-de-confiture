@@ -1,6 +1,5 @@
 using System.IO;
 using UnityEngine;
-using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public static class Utils 
 {

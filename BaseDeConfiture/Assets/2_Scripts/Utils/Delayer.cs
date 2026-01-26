@@ -2,7 +2,7 @@
 using UnityEngine;
 
 
-public class Delayer : Singleton<MonoBehaviour>
+public class Delayer
 {
     
     // Fonction réutilisable pour attendre puis appeler une autre fonction

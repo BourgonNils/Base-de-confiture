@@ -5,31 +5,35 @@ using UnityEngine;
 public class Bol : MonoBehaviour
 {
     [SerializeField]
-    ParticleSystem feedBackEtoile;
+    Feedback FB_depose_carotte;
+
+    public ObservableField<int> nb_carotte_dedans = new ObservableField<int>(0);
+
+    [SerializeField] protected int nb_carotte_to_win = 2;
+    
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("1");
         if (collision.gameObject.tag == "Carotte")
         {
             Destroy(collision.gameObject);
+            //On met à jour la valeur observée
+            nb_carotte_dedans.Value +=1 ;
 
-            feedBackEtoile.Play();
-
-
-
-            //StartCoroutine(Delayer.DelayThenCall(this, 1f, () => { Debug.Log("Ceci s'affiche après 2 secondes !"); }
-            //));
-
-            Delayer.DelayThenCall(this, 2f, () => GameManager.Instance.winLevel());
-            Delayer.DelayThenCall(this, 2f, () => print("test 22"));
-            Delayer.DelayThenCall(this, 1.2f, () => print("test 1.2"));
+            //Feedback
+            FB_depose_carotte.play();
+           
 
 
-        }
-        else
-        {
-            Debug.Log(collision.gameObject.tag);
-        }
-          
-        }
+            if (nb_carotte_dedans.Value >= nb_carotte_to_win)
+            {
+                Delayer.DelayThenCall(this, 2f, () => GameManager.Instance.winLevel());
+            }
+        }  
+    }
+
+    public int get_nb_carotte_to_win()
+    {
+        return nb_carotte_to_win;
+    }
 }

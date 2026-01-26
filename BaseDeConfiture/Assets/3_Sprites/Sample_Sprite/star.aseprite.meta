@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: bed64d5875c8faf49aed3cba526d5c92
+guid: 62771bcda20723249a9538542a3a1934
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -33,10 +33,10 @@ ScriptedImporter:
     sRGBTexture: 1
     spriteMode: 2
     spriteExtrude: 1
-    spriteMeshType: 1
+    spriteMeshType: 0
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 16
+    spritePixelsToUnits: 32
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -84,6 +84,8 @@ ScriptedImporter:
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
@@ -97,8 +99,10 @@ ScriptedImporter:
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638851778797112951
+  platformSettingsDirtyTick: 639038158291637392
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -106,6 +110,7 @@ ScriptedImporter:
     pivot: {x: 0, y: 0}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 0
@@ -122,18 +127,19 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: BOL
+  - name: star
     originalName: 
-    pivot: {x: 0.5, y: -0.2777778}
+    pivot: {x: 0.5, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
     rect:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 28
-      height: 18
-    spriteID: 803d20800d195024a8e9c0f9aabcc3b8
+      width: 9
+      height: 9
+    spriteID: 1b02d42bdfa4d4441a6539f23bbd40e7
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -143,30 +149,34 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
   spriteSheetImportData: []
+  tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 77678045
+      value0: 2671153318
       value1: 0
       value2: 0
       value3: 0
-    guid: 77678045
-    name: BOL
+    guid: -1623813978
+    name: star
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: BOL
+    - name: star
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 1
-        y: 5
-        width: 28
-        height: 18
-      spriteId: 803d20800d195024a8e9c0f9aabcc3b8
+        x: 0
+        y: 0
+        width: 9
+        height: 9
+      spriteId: 1b02d42bdfa4d4441a6539f23bbd40e7
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
+  tileSets: []
   platformSettings:
   - name: DefaultTexturePlatform
     overridden: 0
@@ -219,5 +229,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 30, y: 30}
-  previousTextureSize: {x: 64, y: 32}
+  canvasSize: {x: 9, y: 9}
+  previousTextureSize: {x: 32, y: 32}

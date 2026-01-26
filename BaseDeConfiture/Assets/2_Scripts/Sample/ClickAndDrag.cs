@@ -4,14 +4,9 @@ using UnityEngine;
 
 public class ClickAndDrag : MonoBehaviour
 {
-
+    [SerializeField] Vector3 offset;
     bool isCatched = false;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
+    
 
     private void Update()
     {
@@ -20,8 +15,7 @@ public class ClickAndDrag : MonoBehaviour
         {
             Vector3 mousePos =  Camera.main.ScreenToWorldPoint(Input.mousePosition);
             mousePos.z = 0;
-            this.transform.position = mousePos;
-           
+            this.transform.position = mousePos + offset;        
         }
     }
 

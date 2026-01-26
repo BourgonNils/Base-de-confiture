@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour
@@ -12,7 +11,7 @@ public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour
             if (_instance == null)
             {
                 // On cherche une instance existante dans la scène
-                _instance = FindObjectOfType<T>();
+                _instance = FindFirstObjectByType<T>();
                 // Si aucune instance n'existe, on en crée une nouvelle
                 if (_instance == null)
                 {

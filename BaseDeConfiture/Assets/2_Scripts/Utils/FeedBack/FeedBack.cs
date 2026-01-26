@@ -1,0 +1,101 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public abstract class Feedback : MonoBehaviour
+{
+    [Header("Commun feedback")]
+
+    //A modif dans l'inspecteur 
+    [SerializeField]
+    protected bool loop = false;
+
+    [SerializeField]
+    [Range(0, 2)]
+    protected float delay = 0.0f;
+
+    [SerializeField]
+    protected bool playOnAwake = false;
+
+    [SerializeField]
+    [Range(0, 2)]
+    protected float duration= 0.0f;
+
+    private bool isPlaying;
+        
+    protected virtual void Start()
+    {
+        if (duration == 0.0f)
+            throw new System.Exception("Holala il faut mettre une duration");
+
+        if (playOnAwake)
+            this.play();
+    }
+
+
+   
+  
+    public virtual void play(bool ignoreDelay = false)
+    {
+        if (isPlaying)
+            return;
+
+        if(delay >0)
+        {
+            playWithDelay(this.delay);
+            return;
+        }
+
+        isPlaying = true;
+        play_effect();
+
+
+        //A la fin de la durée du feedback, isplaying = false et on loop si besoin
+        //On rajoute un délai pour eviter les embrouilles (pas très propre)
+        Delayer.DelayThenCall(this, duration + 0.001f, () =>
+        {
+            print("Is playing false");
+            isPlaying = false;
+            if (this.loop)
+                this.play();
+        });
+
+    }
+
+    public void playWithDelay(float v_delay)
+    {
+        Delayer.DelayThenCall(this, v_delay, () => play(true));
+    }
+
+    
+    protected abstract void play_effect();
+
+    public abstract void pause();
+
+    public virtual void playThenCallBack(System.Action callback)
+    {
+        play();
+        Delayer.DelayThenCall(this, duration, callback);
+
+    }
+
+        
+    public float getDuration()
+    {
+        return this.duration;
+    }
+
+    public bool getIsPlaying()
+    {
+        return this.isPlaying;
+    }
+
+
+    [ContextMenu("Test Feedback")]
+    void testFB()
+    {
+        this.play();
+    }
+
+
+}

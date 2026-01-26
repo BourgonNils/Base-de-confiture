@@ -2,15 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Logger : MonoBehaviour
+public class Logger 
 {
-   
-    void Start()
-    {
-        
-    }
 
-    public void test_log(string textToLog)
+
+    public static  void test_log(string textToLog)
     {
         Debug.Log(textToLog);
     }
