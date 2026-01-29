@@ -23,8 +23,6 @@ public class Bol : MonoBehaviour
             //Feedback
             FB_depose_carotte.play();
            
-
-
             if (nb_carotte_dedans.Value >= nb_carotte_to_win)
             {
                 // On passe au niveau suivant

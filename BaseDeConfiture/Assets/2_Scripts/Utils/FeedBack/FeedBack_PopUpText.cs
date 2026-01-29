@@ -38,6 +38,8 @@ public class FeedBack_PopUpText : Feedback
 
     protected override void play_effect()
     {
+        Utils.safeDestroy(floatingText);
+
         floatingText =
             Instantiate(referenceText, position_to_spawn, Quaternion.identity, referenceText.transform.parent);
 
@@ -60,7 +62,8 @@ public class FeedBack_PopUpText : Feedback
 
         Color startColor = floatingText.color;
 
-        while (elapsed < this.duration)
+
+        while (elapsed < this.duration && floatingText!= null)
         {
             elapsed += Time.deltaTime;
             //Compris entre 0 et 1. 0 = départ, 1 = texte disparu
@@ -69,21 +72,19 @@ public class FeedBack_PopUpText : Feedback
             // Flottement
             floatingText.transform.position += new Vector3(0, moveYspeed) * Time.deltaTime;
 
-
             //Disparition
             floatingText.color = new Color(startColor.r, startColor.g, startColor.b, 1f - progression);
 
             yield return null;
         }
-
-        Destroy(floatingText.gameObject);
+        Utils.safeDestroy(floatingText);
     }
 
     protected override void stop_effect()
     {
-
+        print("Stop effect popup text ");
         StopCoroutine(_myCoroutine);
-        Destroy(floatingText.gameObject);
+        Utils.safeDestroy(floatingText);
     }
 
     public void set_text(string new_text)

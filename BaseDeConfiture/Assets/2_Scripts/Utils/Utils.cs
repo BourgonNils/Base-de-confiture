@@ -4,6 +4,13 @@ using UnityEngine;
 public static class Utils 
 {
 
+
+    public static void safeDestroy( MonoBehaviour object_to_destroy)
+    {
+        if (object_to_destroy == null)
+            return;
+        Object.Destroy(object_to_destroy.gameObject);
+    }
     public enum CoinRectangle
     {
         BAS_GAUCHE =0,

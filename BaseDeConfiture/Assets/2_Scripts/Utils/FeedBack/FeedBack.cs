@@ -8,7 +8,8 @@ public abstract class Feedback : MonoBehaviour
 
     //A modif dans l'inspecteur 
     [SerializeField]
-    protected bool loop = false;
+    private bool loop = false;
+
 
     [SerializeField]
     [Range(0, 2)]
@@ -24,8 +25,18 @@ public abstract class Feedback : MonoBehaviour
     [SerializeField]
     protected bool force_restart = false;
 
-    private bool isPlaying;
+    protected bool isPlaying;
+
+    public bool Loop {
         
+        get => loop;
+        set  { 
+            loop = value;
+            if (this.isPlaying) 
+                   stop(); 
+        } 
+    }
+
     protected virtual void Start()
     {
         if (duration == 0.0f)
@@ -36,8 +47,6 @@ public abstract class Feedback : MonoBehaviour
     }
 
 
-   
-  
     public virtual void play(bool ignoreDelay = false)
     {
         if (isPlaying)
@@ -55,20 +64,20 @@ public abstract class Feedback : MonoBehaviour
             playWithDelay(this.delay);
             return;
         }
-
         isPlaying = true;
         play_effect();
 
 
-        //Loop si besoin
-        //On rajoute un délai pour eviter les embrouilles (pas très propre)
-        Delayer.DelayThenCall(this, duration + 0.001f, () =>
+        //Après la durée du feedback on passe isPlaying a false
+
+        Delayer.DelayThenCall(this, duration, () =>
         {
-            isPlaying = false;
-            if (this.loop)
-                this.play();
+            isPlaying = false;  
         });
 
+        //Loop si besoin
+        if (this.loop)
+            this.default_loop();
     }
 
     public void playWithDelay(float v_delay)
@@ -113,4 +122,15 @@ public abstract class Feedback : MonoBehaviour
     }
 
 
+    protected virtual void default_loop()
+    {
+
+        //On rajoute un délai pour eviter les embrouilles (pas très propre)
+        Delayer.DelayThenCall(this, duration + 0.001f, () =>
+        {
+            this.play();
+        });
+    }
+
+ 
 }

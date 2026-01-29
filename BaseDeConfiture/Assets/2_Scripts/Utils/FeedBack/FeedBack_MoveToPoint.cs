@@ -14,6 +14,7 @@ public class FeebBack_MoveToPoint : Feedback
   
     protected override void stop_effect()
     {
+       
         object_to_move.transform.position = _initial_position;
     }
 
@@ -27,9 +28,11 @@ public class FeebBack_MoveToPoint : Feedback
     {
         if (this.getIsPlaying())
         {
+
             _timer += Time.deltaTime;
             float percent_progression =  _timer/ this.duration;
             object_to_move.position = Vector3.Lerp(_initial_position, target_position.position, percent_progression);
+            
         }
        
     }
